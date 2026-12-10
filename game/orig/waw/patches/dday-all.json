@@ -1,0 +1,26 @@
+{
+  "name": "dday-all",
+  "source_sha256": "d28ef2b0e8eea2f5b6bb7eb1e002d3621c770f7d94e9add7480caf14ca8df2ba",
+  "patched_sha256": "5aaf34f932e3387f9529c885cf4016ca46c19b8db4abf60fa8e3c30323445f69",
+  "source_size": 1244398,
+  "patched_size": 1297646,
+  "ips_sha256": "6d843c9bc8bf49fdc947fbdba6fa2d8f774711613353d966668085e3329297ff",
+  "undo_sha256": "211dc7d5d689a8bf9f5b24bdc4bca88c23e64ecbe723a218adb575210d263155",
+  "version": 1,
+  "description": "Direct single-step patch from original INVADE.EXE to complete patched build",
+  "layers": [
+    "dday-weather-400",
+    "dday-code-space",
+    "dday-scenario-library",
+    "dday-presentation",
+    "dday-custom-artwork",
+    "dday-advanced-orders",
+    "dday-support-artwork",
+    "dday-game-profiles",
+    "dday-terrain-rules",
+    "dday-nested-events",
+    "dday-startup-selection",
+    "dday-music",
+    "dday-air-weather"
+  ]
+}

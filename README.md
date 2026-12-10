@@ -62,7 +62,7 @@ The converted scenarios are ready to play with the patched game, or you can use
 them as a starting point for your own battles. Open one in the editor, make your
 changes, and use **Export for DOS** when you're ready to play. You can also
 import original earlier-game `.SCN` files for editing. See the
-[full scenario list](txt/SCENARIO_PACK.md) for every battle.
+[full scenario list](game/research/txt/SCENARIO_PACK.md) for every battle.
 
 Converted scenarios run under D-Day's rules, so their behavior and balance can
 differ from the original games. The [conversion guides](#more-help) explain the
@@ -73,17 +73,17 @@ remaining differences.
 You'll need your own copy of D-Day, **Python 3.10 or newer with Tkinter**, and
 **DOSBox-X** to play. The editor itself runs outside DOSBox.
 
-Copy D-Day's `DATA` and `SCENARIO` folders into `game/waw/dday`. Keep a copy of
-the original executable at `game/waw/dday/orig/INVADE.EXE` for patching. The
+Copy D-Day's `DATA` and `SCENARIO` folders into `game/orig/waw/dday`. Keep a copy of
+the original executable at `game/orig/waw/dday/orig/INVADE.EXE` for patching. The
 important files should look like this:
 
 ```text
-game/waw/dday/DATA/PCWATW.REZ
-game/waw/dday/SCENARIO/BRADLEY.SCN   (and the other scenarios)
-game/waw/dday/orig/INVADE.EXE
+game/orig/waw/dday/DATA/PCWATW.REZ
+game/orig/waw/dday/SCENARIO/BRADLEY.SCN   (and the other scenarios)
+game/orig/waw/dday/orig/INVADE.EXE
 ```
 
-If you keep the entire original game in `game/waw/dday/orig`, the editor also
+If you keep the entire original game in `game/orig/waw/dday/orig`, the editor also
 finds its `DATA` and `SCENARIO` folders there automatically.
 
 Then, from the project folder:
@@ -94,7 +94,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-python scenario_editor.py
+python editor/scenario_editor.py
 ```
 
 On Debian/Ubuntu, you may also need to install `python3-tk`.
@@ -103,9 +103,9 @@ Choose **Open** to load a scenario or **New** to start from scratch. Save your
 work with **Save** or **Save As**. If you move an editable scenario elsewhere,
 keep its accompanying `assets` folder with it.
 
-For the earlier games, put their installations in `game/waw/stalingrad`,
-`game/waw/operation_crusader`, or `game/v4v`. Keep their original data files
-together. The [artwork library guide](txt/SCENARIO_EDITOR_README.md#artwork-and-libraries)
+For the earlier games, put their installations in `game/orig/waw/stalingrad`,
+`game/orig/waw/operation_crusader`, or `game/orig/v4v`. Keep their original data files
+together. The [artwork library guide](game/research/txt/SCENARIO_EDITOR_README.md#artwork-and-libraries)
 explains how to make their terrain and units available for your own scenarios.
 
 ## What the D-Day patches add
@@ -123,7 +123,7 @@ The patched game lets you:
 First, create the patched executable:
 
 ```sh
-python tools/patch_dday.py game/waw/dday/orig/INVADE.EXE --component all -o game/waw/dday/INVADE-PATCHED.EXE
+python tools/patch_dday.py game/orig/waw/dday/orig/INVADE.EXE --component all -o game/orig/waw/dday/INVADE-PATCHED.EXE
 ```
 
 1. Make a separate playing copy of D-Day. Copy `INVADE-PATCHED.EXE` into it
@@ -136,19 +136,19 @@ python tools/patch_dday.py game/waw/dday/orig/INVADE.EXE --component all -o game
    select **Begin New Game**.
 
 For the prepared scenario collection, the colorful
-[SELECT.BAT](game/waw/dday/SELECT.BAT) menu can select and launch battles for you.
-The [playing guide](game/waw/README.md) explains how to set it up, including
+[SELECT.BAT](game/orig/waw/dday/SELECT.BAT) menu can select and launch battles for you.
+The [playing guide](game/orig/waw/README.md) explains how to set it up, including
 installing custom startup screens.
 
-For audio, follow the [sound setup guide](txt/SOUND_CONFIGURATION_GUIDE.md).
-The optional [V4V music setup](assets/music/README.md) adds five background
+For audio, follow the [sound setup guide](game/research/txt/SOUND_CONFIGURATION_GUIDE.md).
+The optional [V4V music setup](game/music/README.md) adds five background
 pieces, controlled by **Options → Background Music** in the game.
 
 ## More help
 
-- [Editor guide](txt/SCENARIO_EDITOR_README.md)
-- [Complete scenario list](txt/SCENARIO_PACK.md)
-- [Stalingrad and Operation Crusader conversion](txt/WAW_CONVERSION.md)
-- [V for Victory conversion](txt/V4V_CONVERSION.md)
-- [Playing and installing scenarios](game/waw/README.md)
-- [Applying or reverting individual patches](game/waw/patches/README.md)
+- [Editor guide](game/research/txt/SCENARIO_EDITOR_README.md)
+- [Complete scenario list](game/research/txt/SCENARIO_PACK.md)
+- [Stalingrad and Operation Crusader conversion](game/research/txt/WAW_CONVERSION.md)
+- [V for Victory conversion](game/research/txt/V4V_CONVERSION.md)
+- [Playing and installing scenarios](game/orig/waw/README.md)
+- [Applying or reverting individual patches](game/orig/waw/patches/README.md)

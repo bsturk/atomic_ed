@@ -97,16 +97,16 @@ def encode_performance(events, end_tick):
 
 
 def build():
-    source = ROOT/'game/v4v/V4V.EXE'
+    source = ROOT/'game/orig/v4v/V4V.EXE'
     executable = source.read_bytes()
-    resources = read_resources(ROOT/'game/v4v/V4V.RES')
+    resources = read_resources(ROOT/'game/orig/v4v/V4V.RES')
     payload = bytearray()
     # 1–5 are short cues/fanfares. 6–10 are the background pieces.
     for number in range(6, 11):
         events, ticks = trace_song(executable, resources['song', number])
         payload += encode_performance(events, ticks)
         print(f'V4V song {number}: {ticks/100:.2f}s, {len(events)} register writes')
-    destination = ROOT/'assets/music/V4V.OPL'
+    destination = ROOT/'game/music/V4V.OPL'
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(b'WAM1'+struct.pack('<HHI',100,0,len(payload)//4)+payload)
     print(f'{destination}: {len(payload)+12} bytes')

@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'editor'))
 from lib.game_art import decode_bitmap
 from lib.game_resources import available_games, game_resources
 from lib.presentation_artwork import LIBRARY

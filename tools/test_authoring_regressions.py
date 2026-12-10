@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'editor'))
 from lib.scenario_rules import (synchronize_occupancy, new_scenario, edit_objective,
                                 scenario_dates)
 from lib.unit_definitions import edit_definition

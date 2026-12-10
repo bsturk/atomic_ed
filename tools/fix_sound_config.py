@@ -6,6 +6,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'editor'))
 from lib.sound_config import (Hardware, CARD_NAMES, RESOLUTIONS, IRQS, DMAS,
     PORTS, child, effects_enabled, set_effects, missing_wavs, install_wavs,
     legacy_port_damage, repair_legacy_preferences)

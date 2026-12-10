@@ -5,6 +5,7 @@ import json
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'editor'))
 from lib.game_art import decode_bitmap, TERRAIN_ASSETS
 from lib.game_resources import game_resources
 

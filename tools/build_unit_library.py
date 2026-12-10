@@ -7,6 +7,7 @@ import sys
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'editor'))
 from lib.game_resources import GAME_ROOT, game_path, game_resources
 from lib.game_art import decode_bitmap, load_bitmap
 from lib.unit_roster import UnitRoster, short
